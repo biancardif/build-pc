@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Interattiva all'Assemblaggio PC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Subtle Blue -->
+    <!-- Application Structure Plan: Ho progettato l'applicazione come una checklist interattiva a scorrimento verticale, con una navigazione laterale fissa. Questa struttura è stata scelta perché il processo di assemblaggio è intrinsecamente sequenziale e l'utente ha bisogno di una mappa costante del processo (la sidebar) e della possibilità di concentrarsi su un singolo compito alla volta (le sezioni di contenuto). Le checklist interattive trasformano una guida passiva in uno strumento attivo, migliorando il tracciamento dei progressi e riducendo il rischio di saltare passaggi. -->
+    <!-- Visualization & Content Choices: Le informazioni sono state organizzate in fasi sequenziali. Ogni fase è una sezione distinta. I passaggi critici ("Accortezze Critiche") sono resi con callout box evidenti per massimizzare la visibilità. Le liste di strumenti e i passaggi procedurali sono trasformati in checklist interattive per favorire il coinvolgimento dell'utente. Non sono necessari grafici, poiché il contenuto è puramente procedurale. Le icone sono caratteri Unicode per mantenere la leggerezza e la velocità di caricamento. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .checklist-item input:checked + label {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+        .nav-link.active {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-slate-100 border-b md:border-r border-slate-200 md:fixed md:h-full">
+            <div class="p-6">
+                <h1 class="text-xl font-bold text-slate-900">Guida all'Assemblaggio</h1>
+                <p class="text-sm text-slate-500 mt-1">Checklist Interattiva</p>
+            </div>
+            <nav id="navigation" class="px-3 pb-4">
+                <ul class="space-y-1">
+                    <li><a href="#fase0" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 0: Preparazione</a></li>
+                    <li><a href="#fase1" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 1: BIOS a Banco</a></li>
+                    <li><a href="#fase2" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 2: Assemblaggio su Mobo</a></li>
+                    <li><a href="#fase3" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 3: Montaggio nel Case</a></li>
+                    <li><a href="#fase4" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 4: Collegamenti</a></li>
+                    <li><a href="#fase5" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 5: Primo Avvio & BIOS</a></li>
+                    <li><a href="#fase6" class="nav-link block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">FASE 6: OS & Driver</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-64 p-4 sm:p-6 md:p-8 lg:p-10">
+            <div class="max-w-4xl mx-auto space-y-12">
+
+                <!-- Fase 0 -->
+                <section id="fase0" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 0: PREPARAZIONE DELL'AMBIENTE E DEGLI STRUMENTI</h2>
+                    <p class="text-slate-600">Creare un'area di lavoro sicura ed efficiente. Un errore qui può compromettere tutto il lavoro successivo.</p>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">1. Ambiente di Lavoro</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step0_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step0_1" class="text-slate-700">Utilizzare un tavolo ampio, pulito, ben illuminato e non conduttivo (legno/plastica).</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step0_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step0_2" class="text-slate-700">Appoggiare la scheda madre solo sulla sua scatola di cartone o sulla busta antistatica.</label>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">MAI assemblare su tappeti, moquette o coperte. Il rischio di scariche elettrostatiche (ESD) è altissimo.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">2. Sicurezza Antistatica (ESD)</h3>
+                        <p class="text-sm text-slate-600">I guanti in nitrile sono opzionali (per evitare impronte). La messa a terra è obbligatoria.</p>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step0_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step0_3" class="text-slate-700">Collegare l'alimentatore alla corrente (interruttore su 'O').</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step0_4" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step0_4" class="text-slate-700">Toccare una parte metallica non verniciata del case per scaricare l'elettricità statica.</label>
+                        </div>
+                    </div>
+
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">3. Strumenti Essenziali</h3>
+                         <ul class="list-disc list-inside text-slate-700 space-y-2">
+                            <li>🪛 Cacciavite a stella (Phillips PH2), preferibilmente magnetico.</li>
+                            <li>🖇️ Fascette (velcro riutilizzabile consigliato).</li>
+                            <li>✂️ Forbici o tronchesine.</li>
+                            <li>💾 Chiavetta USB da almeno 8GB.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Fase 1 -->
+                <section id="fase1" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 1: AGGIORNAMENTO DEL BIOS "A BANCO"</h2>
+                    <p class="text-slate-600">La procedura più sicura per garantire massima compatibilità e stabilità prima di montare i componenti.</p>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">1.1. Preparazione Chiavetta USB</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_1" class="text-slate-700">Scaricare l'ultimo BIOS stabile dal sito Gigabyte per B650 Eagle AX.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_2" class="text-slate-700">Formattazione: Prendi una chiavetta USB (di solito 8GB o 16GB vanno bene) e formattala in FAT32.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_3" class="text-slate-700">Identificazione del File BIOS: Tra i file che hai estratto, il file principale del BIOS è il più grande e ha un nome simile al modello e alla versione: B650EAGLE.F36d.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_3" class="text-slate-700">Ridenominazione: Questo è il passo più importante per Q-Flash Plus su Gigabyte. Devi rinominare il file del BIOS in: gigabyte.bin (Quindi, B650EAGLE.F36d diventerà gigabyte.bin)</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_3" class="text-slate-700">Copia SOLO il file rinominato (gigabyte.bin) nella directory principale (root) della chiavetta USB (FAT32)</label>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                            <p class="font-semibold text-red-800">Accortezza Critica 🛑</p>
+                            <p class="text-red-700 text-sm mt-1">Per aggiornare il BIOS della tua Gigabyte B650 EAGLE usando la funzione Q-Flash Plus (il metodo che non richiede CPU/RAM/VGA installate), devi seguire questi precisi passaggi.
+
+Il metodo Q-Flash Plus ha un requisito cruciale: devi rinominare il file del BIOS principale.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">1.2. Esecuzione del Flash</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_4" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_4" class="text-slate-700">Connessione Alimentazione: Collega i cavi di alimentazione principali alla scheda madre: il connettore ATX a 24-pin e il connettore di alimentazione della CPU a 8-pin (o 8+4 pin). Non è necessario che la CPU, la RAM o la scheda video siano installate.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_5" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_5" class="text-slate-700">Inserimento Chiavetta: Inserisci la chiavetta USB formattata con il file gigabyte.bin nella porta USB dedicata al Q-Flash Plus sul pannello I/O posteriore della scheda madre.
+
+    Questa porta è di solito etichettata in modo specifico, spesso con la scritta "BIOS" o "Q-Flash Plus" o con un anello/contorno bianco/verde.</label>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step1_6" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step1_6" class="text-slate-700">Avvio del Flash: Premi e rilascia il pulsante Q-Flash Plus (è un piccolo pulsante fisico sul pannello I/O posteriore, vicino alle porte USB).</label>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                            <p class="font-semibold text-red-800">Accortezza Critica 🛑</p>
+                            <p class="text-red-700 text-sm mt-1">Processo di Aggiornamento:
+
+        La scheda madre si accenderà (le ventole potrebbero girare per un momento).
+
+        Vedrai un LED Q-Flash (o a volte un LED del BIOS) lampeggiare. Questo indica che il processo è in corso.
+
+        Lascia che il processo si concluda completamente. Potrebbe volerci dai 2 ai 5 minuti (a volte di più).
+
+        Il LED smetterà di lampeggiare e si spegnerà (oppure l'alimentazione del sistema si spegnerà automaticamente).
+
+Quando il LED si spegne, l'aggiornamento è completato. Rimuovi l'alimentazione dal sistema, rimuovi la chiavetta USB e procedi con l'assemblaggio del tuo PC con il Ryzen 5 8500G..</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Fase 2 -->
+                <section id="fase2" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 2: ASSEMBLAGGIO COMPONENTI SULLA SCHEDA MADRE</h2>
+                     <p class="text-slate-600">Montare CPU, RAM e SSD sulla scheda madre mentre è ancora sulla sua scatola, per la massima comodità.</p>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">2.1. Installazione CPU</h3>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">Afferrare la CPU solo dai bordi. Non toccare i contatti dorati sotto la CPU né i pin nel socket della scheda madre.</p>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step2_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step2_1" class="text-slate-700">Aprire il socket, allineare le frecce/tacche e appoggiare la CPU senza pressione.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step2_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step2_2" class="text-slate-700">Richiudere la placca e bloccare la levetta di ritenzione.</label>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">2.2. Installazione RAM</h3>
+                         <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">Usare gli slot A2 e B2 (il 2° e 4° dalla CPU) per il dual-channel. Controllare il manuale.</p>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step2_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step2_3" class="text-slate-700">Aprire le clip, allineare la tacca del modulo RAM e premere fino al "CLICK".</label>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">2.3. Installazione SSD M.2</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step2_4" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step2_4" class="text-slate-700">Individuare lo slot M.2 primario (vicino alla CPU) e rimuovere l'heatsink.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step2_5" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step2_5" class="text-slate-700">Inserire l'SSD a 30°, abbassarlo e fissarlo.</label>
+                        </div>
+                         <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">Rimuovere la pellicola protettiva dal pad termico dell'heatsink prima di rimontarlo.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Fase 3 -->
+                <section id="fase3" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 3: MONTAGGIO NEL CASE</h2>
+                    <p class="text-slate-600">Alloggiare i componenti e installare il sistema di raffreddamento.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">3.1/3.2. Installazione Scheda Madre</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_1" class="text-slate-700">Installare distanziali e mascherina I/O nel case (se necessario).</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_2" class="text-slate-700">Allineare e avvitare la scheda madre ai distanziali senza stringere eccessivamente.</label>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">3.3. Installazione Dissipatore</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_3" class="text-slate-700">Applicare una goccia di pasta termica (dimensione di un chicco di riso) se non pre-applicata.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_4" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_4" class="text-slate-700">Avvitare il dissipatore seguendo uno schema a croce per distribuire la pressione.</label>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_5" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_5" class="text-slate-700">Collegare la ventola del dissipatore al connettore `CPU_FAN`.</label>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">3.4. Installazione Alimentatore</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step3_6" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step3_6" class="text-slate-700">Fissare l'alimentatore nell'apposito vano con le 4 viti fornite.</label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Fase 4 -->
+                <section id="fase4" class="space-y-6">
+                     <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 4: COLLEGAMENTI E CABLE MANAGEMENT</h2>
+                     <p class="text-slate-600">Collegare tutti i cavi in modo ordinato per estetica e, soprattutto, per un corretto flusso d'aria.</p>
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step4_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step4_1" class="text-slate-700">Collegare i cavi di alimentazione principali (24-pin ATX e 8-pin EPS).</label>
+                        </div>
+                         <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">Usare il manuale della scheda madre come mappa per i piccoli e delicati pin del pannello frontale (Power, Reset, LED, etc.).</p>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step4_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step4_2" class="text-slate-700">Collegare l'audio frontale e le porte USB.</label>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step4_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step4_3" class="text-slate-700">Organizzare e nascondere i cavi sul retro del case, usando le fascette per un buon flusso d'aria.</label>
+                        </div>
+                     </div>
+                </section>
+                
+                <!-- Fase 5 -->
+                <section id="fase5" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 5: PRIMO AVVIO E CONFIGURAZIONE BIOS</h2>
+                    <p class="text-slate-600">Verificare che tutto funzioni e impostare i parametri fondamentali per le prestazioni.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step5_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step5_1" class="text-slate-700">Chiudere il case, collegare le periferiche e accendere il PC.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step5_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step5_2" class="text-slate-700">Entrare nel BIOS premendo ripetutamente `CANC`/`DEL` all'avvio.</label>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                            <p class="font-semibold text-red-800">Impostazione Obbligatoria 🛑</p>
+                            <p class="text-red-700 text-sm mt-1">Verificare che i componenti siano riconosciuti, poi trovare e **ABILITARE il profilo AMD EXPO** per la RAM. Questo è cruciale per le performance.</p>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step5_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step5_3" class="text-slate-700">Premere F10 per salvare le modifiche e uscire.</label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Fase 6 -->
+                <section id="fase6" class="space-y-6">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2">FASE 6: INSTALLAZIONE SISTEMA OPERATIVO E DRIVER</h2>
+                    <p class="text-slate-600">Creare un'installazione software pulita, stabile e ottimizzata.</p>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">6.1/6.2. Installazione Windows</h3>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_1" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_1" class="text-slate-700">Creare una USB avviabile con Windows 11 Media Creation Tool.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_2" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_2" class="text-slate-700">Avviare il PC dalla USB (F12 per il menù di boot Gigabyte) e installare Windows.</label>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg">
+                            <p class="font-semibold text-amber-800">Accortezza Critica ⚠️</p>
+                            <p class="text-amber-700 text-sm mt-1">Se possibile, completare l'installazione di Windows **senza connessione a Internet** per evitare l'installazione di driver generici.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-semibold text-lg text-slate-800">6.3. Ordine di Installazione Driver (FONDAMENTALE)</h3>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_3" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_3" class="text-slate-700">1. Installare il **Driver Chipset AMD** scaricato dal sito ufficiale AMD. Riavviare.</label>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_4" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_4" class="text-slate-700">2. Installare il **Driver Grafico AMD Adrenalin** dal sito ufficiale AMD. Riavviare.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_5" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_5" class="text-slate-700">3. Connettersi a Internet.</label>
+                        </div>
+                        <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_6" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_6" class="text-slate-700">4. Eseguire Windows Update per scaricare tutti gli aggiornamenti.</label>
+                        </div>
+                         <div class="checklist-item flex items-start space-x-3">
+                            <input type="checkbox" id="step6_7" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label for="step6_7" class="text-slate-700">5. Verificare in "Gestione Dispositivi" che non ci siano driver mancanti.</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center bg-green-100 p-6 rounded-lg">
+                        <p class="text-2xl font-semibold text-green-800">🎉 Complimenti! 🎉</p>
+                        <p class="text-green-700 mt-2">Il tuo sistema è assemblato correttamente, stabile e configurato per le massime prestazioni.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('main section');
+            const navLinks = document.querySelectorAll('#navigation a');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
